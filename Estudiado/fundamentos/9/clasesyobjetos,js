@@ -1,0 +1,12 @@
+class Persona {
+    constructor(nombre, edad) {
+        this.nombre = nombre  // Propiedad pública
+        this.edad = edad      // Propiedad pública
+    }
+
+    saludar() {
+        console.log(`Hola, mi nombre es ${this.nombre} y tengo ${this.edad} años`)
+    }
+}
+const persona1 = new Persona('Ana', 25)
+const persona2 = new Persona('Carlos', 30)

@@ -1,0 +1,20 @@
+//! coincidencia basica
+let texto1 = 'abcde';
+let patron1 = /abc/;
+console.log('Coincidencia Básica:', patron1.test(texto1));
+//2 c
+let texto2 = '¡Hia.c!';
+let patron2 = /a.c/;
+console.log('Coincidencia de Cualquier Carácter:', patron2.test(texto2));
+
+let texto3 = 'ac';
+let patron3 = /a*c/;
+console.log('Coincidencia de Cero o Más Repeticiones:', patron3.test(texto3));
+
+let texto4 = 'aac';
+let patron4 = /a+c/;
+console.log('Coincidencia de Una o Más Repeticiones:', patron4.test(texto4));
+
+let texto5 = "b";
+let patron5 =/a|b/;
+console.log('Coincidencia de opcion:', patron5.test(texto5));
