@@ -1,7 +1,11 @@
 const express = require("express")
 const server = express()
 const PORT = 3000
-
+//res.send
+//res.query
+//res.body
+//res.params
+removeEventListener
 const users = [
     {
         id: 1,
@@ -46,7 +50,6 @@ const users = [
 ];
 
 server.use(express.json())
-//debera tener un GET que obtenga a todos los usuarios, un GET por ID para obtener un usuario por ID, un POST para crear un nuevo usuarios (como es de forma logica mostrar la lista completa con el nuevo usuarios), PATCH para modificar parcialmente un usuario (deberan mostrar el usuario una vez fue modificado), PUT para modificar de forma completa un usuario (lo mismo que el patch deben mostrar el usuaro modificado) y DELETE debera eliminar un usuario de la lista y mostrar nuevamente la lista ya con el usuario eliminado
 
 server.get('/users', (req, res) => {
     var newUsers = []
@@ -55,7 +58,16 @@ server.get('/users', (req, res) => {
             newUsers.push(users[i])
         }
     }
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].isActive === false) {
+            oldusers.push(users[i])
+        }
+    }
+    res.send.message("usuarios desconectados")
     res.status(200).json(newUsers)
+    res.send.message("usuarios desconectados")
+    res.status(200).json(oldusers)
+
 })
 
 server.get('/users/:id', (req, res) => {
@@ -67,6 +79,7 @@ server.get('/users/:id', (req, res) => {
         }
     }
     res.status(200).json(user)
+    
 })
 
 server.post('/users', (req, res) => {
@@ -181,8 +194,7 @@ server.get('/', (req, res) => {
     res.status(200).json({ message: "Hola la API funciona" })
 })
 
-
 server.listen(PORT, () => {
-    console.log("El server esta corriendo en el puerto 3000");
+    console.log(`El server esta corriendo en el puerto ${PORT}`);
 
 })
